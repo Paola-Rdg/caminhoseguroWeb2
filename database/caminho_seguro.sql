@@ -1,80 +1,262 @@
-DROP DATABASE IF EXISTS caminho_seguro;
-CREATE DATABASE caminho_seguro CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE caminho_seguro;
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Tempo de geração: 03/12/2026 às 00:18
+-- Versão do servidor: 10.4.32-MariaDB
+-- Versão do PHP: 8.2.12
 
-CREATE TABLE usuario (
-    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(120) NOT NULL,
-    email VARCHAR(120) NOT NULL UNIQUE,
-    senha VARCHAR(255) NOT NULL,
-    cpf VARCHAR(14) NOT NULL,
-    data_nascimento DATE NOT NULL,
-    perfil_interesse VARCHAR(30) NOT NULL,
-    tipo_usuario VARCHAR(20) NOT NULL DEFAULT 'comum'
-);
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+CREATE DATABASE IF NOT EXISTS `caminho_seguro` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `caminho_seguro`;
 
-CREATE TABLE conteudo (
-    id_conteudo INT AUTO_INCREMENT PRIMARY KEY,
-    textos TEXT NOT NULL,
-    infograficos VARCHAR(255),
-    videos VARCHAR(255),
-    palavras_chave VARCHAR(150) NOT NULL,
-    perfil_associado VARCHAR(30) NOT NULL,
-    id_usuario INT NOT NULL,
-    CONSTRAINT fk_conteudo_usuario FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario) ON DELETE CASCADE
-);
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS `alternativas`;
+DROP TABLE IF EXISTS `perguntas_quiz`;
+DROP TABLE IF EXISTS `quiz`;
+DROP TABLE IF EXISTS `conteudo`;
+DROP TABLE IF EXISTS `usuario`;
+SET FOREIGN_KEY_CHECKS = 1;
 
-CREATE TABLE quiz (
-    id_quiz INT AUTO_INCREMENT PRIMARY KEY,
-    quant_perguntas INT NOT NULL,
-    nivel_dificuldade INT NOT NULL,
-    pontuacao_total FLOAT NOT NULL,
-    perfil_associado VARCHAR(30) NOT NULL,
-    id_usuario INT NOT NULL,
-    CONSTRAINT fk_quiz_usuario FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario) ON DELETE CASCADE
-);
 
-CREATE TABLE perguntas_quiz (
-    id_pergunta INT AUTO_INCREMENT PRIMARY KEY,
-    texto_pergunta VARCHAR(255) NOT NULL,
-    pontuacao FLOAT NOT NULL,
-    explicacao VARCHAR(255) NOT NULL,
-    id_quiz INT NOT NULL,
-    CONSTRAINT fk_pergunta_quiz FOREIGN KEY (id_quiz) REFERENCES quiz(id_quiz) ON DELETE CASCADE
-);
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
 
-CREATE TABLE alternativas (
-    id_alternativa INT AUTO_INCREMENT PRIMARY KEY,
-    texto_alternativa VARCHAR(255) NOT NULL,
-    status_alternativa BOOLEAN NOT NULL,
-    explicacao_altern VARCHAR(255) NOT NULL,
-    id_pergunta INT NOT NULL,
-    CONSTRAINT fk_alternativa_pergunta FOREIGN KEY (id_pergunta) REFERENCES perguntas_quiz(id_pergunta) ON DELETE CASCADE
-);
+--
+-- Banco de dados: `caminho_seguro`
+--
 
--- Contas iniciais (Senha de ambas: 123456 em MD5)
-INSERT INTO usuario (nome, email, senha, cpf, data_nascimento, perfil_interesse, tipo_usuario) VALUES
-('Administrador Caminho Seguro', 'admin@caminhoseguro.com', MD5('123456'), '00000000000', '2000-01-01', 'Motorista', 'admin'),
-('Estudante Exemplo', 'aluno@caminhoseguro.com', MD5('123456'), '11111111111', '2009-04-15', 'Pedestre', 'comum');
+-- --------------------------------------------------------
 
-INSERT INTO conteudo (textos, infograficos, videos, palavras_chave, perfil_associado, id_usuario) VALUES
-('Conforme o Art. 69 do CTB, para cruzar a pista de rolamento o pedestre deve tomar precauções de segurança, observando a visibilidade, a distância e a velocidade dos veículos, utilizando sempre as faixas ou passagens destinadas a ele sempre que existirem a uma distância de até 50 metros.', 'https://www.gov.br/transportes/pt-br', 'https://www.youtube.com/watch?v=9bZkp7q19f0', 'faixa de pedestres, travessia, art 69, semaforo', 'Pedestre', 1),
-('De acordo com o Art. 58 do CTB, nas vias urbanas e nas rurais de pista dupla, a circulação de bicicletas deve ocorrer, quando não houver ciclovia ou ciclofaixa, nos bordos da pista de rolamento, no mesmo sentido de circulação regulamentado para a via, com preferência sobre os veículos automotores.', '', '', 'bicicleta, ciclovia, bordo da pista, art 58', 'Ciclista', 1),
-('Segundo o Art. 201 do CTB, deixar de guardar a distância lateral de um metro e cinquenta centímetros (1,50m) ao passar ou ultrapassar bicicleta configura infração média. Além disso, o Art. 38 exige atenção redobrada em rotatórias e conversões.', '', '', 'distancia lateral, ciclista, rotatoria, art 201', 'Motorista', 1);
+--
+-- Estrutura para tabela `alternativas`
+--
 
-INSERT INTO quiz (quant_perguntas, nivel_dificuldade, pontuacao_total, perfil_associado, id_usuario) VALUES
-(2, 1, 10.0, 'Pedestre', 1),
-(1, 2, 10.0, 'Ciclista', 1);
+CREATE TABLE `alternativas` (
+  `id_alternativa` int(11) NOT NULL,
+  `texto_alternativa` varchar(255) NOT NULL,
+  `status_alternativa` tinyint(1) NOT NULL,
+  `explicacao_altern` varchar(255) NOT NULL,
+  `id_pergunta` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO perguntas_quiz (texto_pergunta, pontuacao, explicacao, id_quiz) VALUES
-('Quando existe uma faixa de pedestres a menos de 50 metros, o que determina o Art. 69 do CTB?', 5.0, 'O Art. 69 do CTB estabelece que o pedestre é obrigado a utilizar a faixa ou passagem destinada a ele sempre que estiver a até 50 metros.', 1),
-('Em uma faixa de pedestres sem semáforo, quem possui preferência de passagem segundo o Art. 70 do CTB?', 5.0, 'Os pedestres que já estiverem atravessando a via sobre as faixas delimitadas têm prioridade de passagem, devendo os veículos parar.', 1),
-('Em uma rua sem ciclovia ou ciclofaixa, como o ciclista deve circular segundo o Art. 58 do CTB?', 10.0, 'A bicicleta deve circular nos bordos da pista de rolamento e no mesmo sentido de circulação dos veículos.', 2);
+--
+-- Despejando dados para a tabela `alternativas`
+--
 
-INSERT INTO alternativas (texto_alternativa, status_alternativa, explicacao_altern, id_pergunta) VALUES
-('Atravessar em qualquer ponto da rua se não houver carros próximos.', 0, 'Incorreto: atravessar fora da faixa estando a menos de 50m dela contraria o Art. 69.', 1),
-('Caminhar até a faixa de pedestres e atravessar com atenção.', 1, 'Correto! Garante maior visibilidade e segurança jurídica prevista no CTB.', 1),
-('O pedestre que já iniciou a travessia sobre a faixa.', 1, 'Correto! O Art. 70 assegura prioridade absoluta ao pedestre na faixa não semaforizada.', 2),
-('O automóvel que estiver trafegando na via principal.', 0, 'Incorreto: os condutores devem reduzir a velocidade e ceder passagem ao pedestre.', 2),
-('No bordo da pista, no mesmo sentido dos carros.', 1, 'Correto! Facilita a visibilidade pelos motoristas e segue o fluxo da via.', 3),
-('Na contramão, próximo ao meio-fio.', 0, 'Incorreto: circular na contramão aumenta o risco de colisão frontal.', 3);
+INSERT INTO `alternativas` (`id_alternativa`, `texto_alternativa`, `status_alternativa`, `explicacao_altern`, `id_pergunta`) VALUES
+(1, 'Atravessar em qualquer ponto da rua se não houver carros próximos.', 0, 'Incorreto: atravessar fora da faixa estando a menos de 50m dela contraria o Art. 69.', 1),
+(2, 'Caminhar até a faixa de pedestres e atravessar com atenção.', 1, 'Correto! Garante maior visibilidade e segurança jurídica prevista no CTB.', 1),
+(3, 'O pedestre que já iniciou a travessia sobre a faixa.', 1, 'Correto! O Art. 70 assegura prioridade absoluta ao pedestre na faixa não semaforizada.', 2),
+(4, 'O automóvel que estiver trafegando na via principal.', 0, 'Incorreto: os condutores devem reduzir a velocidade e ceder passagem ao pedestre.', 2),
+(5, 'No bordo da pista, no mesmo sentido dos carros.', 1, 'Correto! Facilita a visibilidade pelos motoristas e segue o fluxo da via.', 3),
+(6, 'Na contramão, próximo ao meio-fio.', 0, 'Incorreto: circular na contramão aumenta o risco de colisão frontal.', 3);
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `conteudo`
+--
+
+CREATE TABLE `conteudo` (
+  `id_conteudo` int(11) NOT NULL,
+  `textos` text NOT NULL,
+  `infograficos` varchar(255) DEFAULT NULL,
+  `videos` varchar(255) DEFAULT NULL,
+  `palavras_chave` varchar(150) NOT NULL,
+  `perfil_associado` varchar(30) NOT NULL,
+  `id_usuario` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Despejando dados para a tabela `conteudo`
+--
+
+INSERT INTO `conteudo` (`id_conteudo`, `textos`, `infograficos`, `videos`, `palavras_chave`, `perfil_associado`, `id_usuario`) VALUES
+(1, 'Conforme o Art. 69 do CTB, para cruzar a pista de rolamento o pedestre deve tomar precauções de segurança, observando a visibilidade, a distância e a velocidade dos veículos, utilizando sempre as faixas ou passagens destinadas a ele sempre que existirem a uma distância de até 50 metros.', 'https://www.gov.br/transportes/pt-br', 'https://www.youtube.com/watch?v=9bZkp7q19f0', 'faixa de pedestres, travessia, art 69, semaforo', 'Pedestre', 1),
+(2, 'De acordo com o Art. 58 do CTB, nas vias urbanas e nas rurais de pista dupla, a circulação de bicicletas deve ocorrer, quando não houver ciclovia ou ciclofaixa, nos bordos da pista de rolamento, no mesmo sentido de circulação regulamentado para a via, com preferência sobre os veículos automotores.', '', '', 'bicicleta, ciclovia, bordo da pista, art 58', 'Ciclista', 1),
+(3, 'Segundo o Art. 201 do CTB, deixar de guardar a distância lateral de um metro e cinquenta centímetros (1,50m) ao passar ou ultrapassar bicicleta configura infração média. Além disso, o Art. 38 exige atenção redobrada em rotatórias e conversões.', '', '', 'distancia lateral, ciclista, rotatoria, art 201', 'Motorista', 1),
+(4, 'De acordo com o Artigo 214 do Código de Trânsito Brasileiro (CTB), deixar de dar preferência de passagem a pedestres e veículos não motorizados que se encontrem na faixa de pedestres é infração gravíssima. O motorista deve sempre reduzir a velocidade e manter atenção redobrada nas proximidades de travessias, garantindo a segurança de todos na via pública.', 'https://www.instagram.com/p/DYvaJHSmmux/', 'https://www.instagram.com/reels/DOzDdqpDpcA/', 'respeito ao pedestre, faixa de pedestres, prioridade no trânsito, segurança viária', 'Motorista', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `perguntas_quiz`
+--
+
+CREATE TABLE `perguntas_quiz` (
+  `id_pergunta` int(11) NOT NULL,
+  `texto_pergunta` varchar(255) NOT NULL,
+  `pontuacao` float NOT NULL,
+  `explicacao` varchar(255) NOT NULL,
+  `id_quiz` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Despejando dados para a tabela `perguntas_quiz`
+--
+
+INSERT INTO `perguntas_quiz` (`id_pergunta`, `texto_pergunta`, `pontuacao`, `explicacao`, `id_quiz`) VALUES
+(1, 'Quando existe uma faixa de pedestres a menos de 50 metros, o que determina o Art. 69 do CTB?', 5, 'O Art. 69 do CTB estabelece que o pedestre é obrigado a utilizar a faixa ou passagem destinada a ele sempre que estiver a até 50 metros.', 1),
+(2, 'Em uma faixa de pedestres sem semáforo, quem possui preferência de passagem segundo o Art. 70 do CTB?', 5, 'Os pedestres que já estiverem atravessando a via sobre as faixas delimitadas têm prioridade de passagem, devendo os veículos parar.', 1),
+(3, 'Em uma rua sem ciclovia ou ciclofaixa, como o ciclista deve circular segundo o Art. 58 do CTB?', 10, 'A bicicleta deve circular nos bordos da pista de rolamento e no mesmo sentido de circulação dos veículos.', 2);
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `quiz`
+--
+
+CREATE TABLE `quiz` (
+  `id_quiz` int(11) NOT NULL,
+  `quant_perguntas` int(11) NOT NULL,
+  `nivel_dificuldade` int(11) NOT NULL,
+  `pontuacao_total` float NOT NULL,
+  `perfil_associado` varchar(30) NOT NULL,
+  `id_usuario` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Despejando dados para a tabela `quiz`
+--
+
+INSERT INTO `quiz` (`id_quiz`, `quant_perguntas`, `nivel_dificuldade`, `pontuacao_total`, `perfil_associado`, `id_usuario`) VALUES
+(1, 2, 1, 10, 'Pedestre', 1),
+(2, 1, 2, 10, 'Ciclista', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `usuario`
+--
+
+CREATE TABLE `usuario` (
+  `id_usuario` int(11) NOT NULL,
+  `nome` varchar(120) NOT NULL,
+  `email` varchar(120) NOT NULL,
+  `senha` varchar(255) NOT NULL,
+  `cpf` varchar(14) NOT NULL,
+  `data_nascimento` date NOT NULL,
+  `perfil_interesse` varchar(30) NOT NULL,
+  `tipo_usuario` varchar(20) NOT NULL DEFAULT 'comum'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Despejando dados para a tabela `usuario`
+--
+
+INSERT INTO `usuario` (`id_usuario`, `nome`, `email`, `senha`, `cpf`, `data_nascimento`, `perfil_interesse`, `tipo_usuario`) VALUES
+(1, 'Administrador Caminho Seguro', 'admin@caminhoseguro.com', 'e10adc3949ba59abbe56e057f20f883e', '00000000000', '2000-01-01', 'Motorista', 'admin'),
+(2, 'Estudante Exemplo', 'aluno@caminhoseguro.com', 'e10adc3949ba59abbe56e057f20f883e', '11111111111', '2009-04-15', 'Pedestre', 'comum'),
+(3, 'Sarah Victoria Soares Farias', 'sarinhahcrf@gmail.com', '6f7b2d04852be29e1e360238cbeba5a3', '07683114545', '2009-12-26', 'Motorista', 'comum');
+
+--
+-- Índices para tabelas despejadas
+--
+
+--
+-- Índices de tabela `alternativas`
+--
+ALTER TABLE `alternativas`
+  ADD PRIMARY KEY (`id_alternativa`),
+  ADD KEY `fk_alternativa_pergunta` (`id_pergunta`);
+
+--
+-- Índices de tabela `conteudo`
+--
+ALTER TABLE `conteudo`
+  ADD PRIMARY KEY (`id_conteudo`),
+  ADD KEY `fk_conteudo_usuario` (`id_usuario`);
+
+--
+-- Índices de tabela `perguntas_quiz`
+--
+ALTER TABLE `perguntas_quiz`
+  ADD PRIMARY KEY (`id_pergunta`),
+  ADD KEY `fk_pergunta_quiz` (`id_quiz`);
+
+--
+-- Índices de tabela `quiz`
+--
+ALTER TABLE `quiz`
+  ADD PRIMARY KEY (`id_quiz`),
+  ADD KEY `fk_quiz_usuario` (`id_usuario`);
+
+--
+-- Índices de tabela `usuario`
+--
+ALTER TABLE `usuario`
+  ADD PRIMARY KEY (`id_usuario`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- AUTO_INCREMENT para tabelas despejadas
+--
+
+--
+-- AUTO_INCREMENT de tabela `alternativas`
+--
+ALTER TABLE `alternativas`
+  MODIFY `id_alternativa` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT de tabela `conteudo`
+--
+ALTER TABLE `conteudo`
+  MODIFY `id_conteudo` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT de tabela `perguntas_quiz`
+--
+ALTER TABLE `perguntas_quiz`
+  MODIFY `id_pergunta` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT de tabela `quiz`
+--
+ALTER TABLE `quiz`
+  MODIFY `id_quiz` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT de tabela `usuario`
+--
+ALTER TABLE `usuario`
+  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- Restrições para tabelas despejadas
+--
+
+--
+-- Restrições para tabelas `alternativas`
+--
+ALTER TABLE `alternativas`
+  ADD CONSTRAINT `fk_alternativa_pergunta` FOREIGN KEY (`id_pergunta`) REFERENCES `perguntas_quiz` (`id_pergunta`) ON DELETE CASCADE;
+
+--
+-- Restrições para tabelas `conteudo`
+--
+ALTER TABLE `conteudo`
+  ADD CONSTRAINT `fk_conteudo_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `usuario` (`id_usuario`) ON DELETE CASCADE;
+
+--
+-- Restrições para tabelas `perguntas_quiz`
+--
+ALTER TABLE `perguntas_quiz`
+  ADD CONSTRAINT `fk_pergunta_quiz` FOREIGN KEY (`id_quiz`) REFERENCES `quiz` (`id_quiz`) ON DELETE CASCADE;
+
+--
+-- Restrições para tabelas `quiz`
+--
+ALTER TABLE `quiz`
+  ADD CONSTRAINT `fk_quiz_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `usuario` (`id_usuario`) ON DELETE CASCADE;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
