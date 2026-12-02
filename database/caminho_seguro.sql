@@ -3,22 +3,22 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 03/12/2026 às 00:18
+-- Tempo de geração: 03/12/2026 às 00:38
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
-CREATE DATABASE IF NOT EXISTS `caminho_seguro` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `caminho_seguro`;
+CREATE DATABASE IF NOT EXISTS caminho_seguro DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE caminho_seguro;
 
 SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS `alternativas`;
-DROP TABLE IF EXISTS `perguntas_quiz`;
-DROP TABLE IF EXISTS `quiz`;
-DROP TABLE IF EXISTS `conteudo`;
-DROP TABLE IF EXISTS `usuario`;
+DROP TABLE IF EXISTS alternativas;
+DROP TABLE IF EXISTS perguntas_quiz;
+DROP TABLE IF EXISTS quiz;
+DROP TABLE IF EXISTS conteudo;
+DROP TABLE IF EXISTS usuario;
 SET FOREIGN_KEY_CHECKS = 1;
 
 
@@ -78,10 +78,11 @@ CREATE TABLE `conteudo` (
 --
 
 INSERT INTO `conteudo` (`id_conteudo`, `textos`, `infograficos`, `videos`, `palavras_chave`, `perfil_associado`, `id_usuario`) VALUES
-(1, 'Conforme o Art. 69 do CTB, para cruzar a pista de rolamento o pedestre deve tomar precauções de segurança, observando a visibilidade, a distância e a velocidade dos veículos, utilizando sempre as faixas ou passagens destinadas a ele sempre que existirem a uma distância de até 50 metros.', 'https://www.gov.br/transportes/pt-br', 'https://www.youtube.com/watch?v=9bZkp7q19f0', 'faixa de pedestres, travessia, art 69, semaforo', 'Pedestre', 1),
-(2, 'De acordo com o Art. 58 do CTB, nas vias urbanas e nas rurais de pista dupla, a circulação de bicicletas deve ocorrer, quando não houver ciclovia ou ciclofaixa, nos bordos da pista de rolamento, no mesmo sentido de circulação regulamentado para a via, com preferência sobre os veículos automotores.', '', '', 'bicicleta, ciclovia, bordo da pista, art 58', 'Ciclista', 1),
-(3, 'Segundo o Art. 201 do CTB, deixar de guardar a distância lateral de um metro e cinquenta centímetros (1,50m) ao passar ou ultrapassar bicicleta configura infração média. Além disso, o Art. 38 exige atenção redobrada em rotatórias e conversões.', '', '', 'distancia lateral, ciclista, rotatoria, art 201', 'Motorista', 1),
-(4, 'De acordo com o Artigo 214 do Código de Trânsito Brasileiro (CTB), deixar de dar preferência de passagem a pedestres e veículos não motorizados que se encontrem na faixa de pedestres é infração gravíssima. O motorista deve sempre reduzir a velocidade e manter atenção redobrada nas proximidades de travessias, garantindo a segurança de todos na via pública.', 'https://www.instagram.com/p/DYvaJHSmmux/', 'https://www.instagram.com/reels/DOzDdqpDpcA/', 'respeito ao pedestre, faixa de pedestres, prioridade no trânsito, segurança viária', 'Motorista', 1);
+(1, 'Conforme o Art. 69 do CTB, para cruzar a pista de rolamento o pedestre deve tomar precauções de segurança, observando a visibilidade, a distância e a velocidade dos veículos, utilizando sempre as faixas ou passagens destinadas a ele sempre que existirem a uma distância de até 50 metros.', 'https://www.gov.br/transportes/pt-br', 'https://youtube.com/shorts/XK3ag-OCiWE?si=3mKcCAUGwo1OD0Ps', 'faixa de pedestres, travessia, art 69, semaforo', 'Pedestre', 1),
+(2, 'De acordo com o Art. 58 do CTB, nas vias urbanas e nas rurais de pista dupla, a circulação de bicicletas deve ocorrer, quando não houver ciclovia ou ciclofaixa, nos bordos da pista de rolamento, no mesmo sentido de circulação regulamentado para a via, com preferência sobre os veículos automotores.', 'https://mapasdajeh.com.br/transito/', 'https://youtu.be/XQUC8P9lvAY?si=cKwi5o-us_xkIq3r', 'bicicleta, ciclovia, bordo da pista, art 58', 'Ciclista', 1),
+(3, 'Segundo o Art. 201 do CTB, deixar de guardar a distância lateral de um metro e cinquenta centímetros (1,50m) ao passar ou ultrapassar bicicleta configura infração média. Além disso, o Art. 38 exige atenção redobrada em rotatórias e conversões.', 'https://tse1.mm.bing.net/th/id/OIP.xhTBYzZ9a8uPCC4CHffCUAAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', 'https://www.youtube.com/watch?v=5ghnOKNbDro', 'distancia lateral, ciclista, rotatoria, art 201', 'Motorista', 1),
+(4, 'De acordo com o Artigo 214 do Código de Trânsito Brasileiro (CTB), deixar de dar preferência de passagem a pedestres e veículos não motorizados que se encontrem na faixa de pedestres é infração gravíssima. O motorista deve sempre reduzir a velocidade e manter atenção redobrada nas proximidades de travessias, garantindo a segurança de todos na via pública.', 'https://www.instagram.com/p/DYvaJHSmmux/', 'https://www.instagram.com/reels/DOzDdqpDpcA/', 'respeito ao pedestre, faixa de pedestres, prioridade no trânsito, segurança viária', 'Motorista', 1),
+(5, 'Segundo o Art. 70 do Código de Trânsito Brasileiro (CTB), os pedestres que estiverem atravessando a via sobre as faixas delimitadas para esse fim terão prioridade de passagem, exceto nos locais com sinalização semafórica, onde deverão ser respeitadas as disposições do Código. Nos locais em que houver semáforo de controle de passagem, será dada preferência aos pedestres que ainda não tenham concluído a travessia, mesmo em caso de mudança do sinal liberando os veículos.', 'https://www.instagram.com/p/DKgF2icsxWu/', 'https://www.instagram.com/reel/DTSTMbJDkSa/', 'prioridade, faixa sem semáforo, art 70, travessia segura', 'Pedestre', 1);
 
 -- --------------------------------------------------------
 
@@ -208,7 +209,7 @@ ALTER TABLE `alternativas`
 -- AUTO_INCREMENT de tabela `conteudo`
 --
 ALTER TABLE `conteudo`
-  MODIFY `id_conteudo` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id_conteudo` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de tabela `perguntas_quiz`
