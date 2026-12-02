@@ -1,29 +1,17 @@
-</div>
-
-<footer class="sticky-footer bg-white">
-    <div class="container my-auto">
-        <div class="copyright text-center my-auto">
-            <span>Caminho Seguro Web &copy; 2026 &mdash; IF Baiano Campus Guanambi</span>
+<footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-1 small">
+                <strong>Caminho Seguro Web</strong> &copy; <?= date('Y') ?> — Educação para o Trânsito (CTB)
+            </p>
+            <p class="mb-0 text-muted small">
+                Projeto Interdisciplinar — IF Baiano Campus Guanambi
+            </p>
         </div>
-    </div>
-</footer>
-</div>
-</div>
+    </footer>
 
-<script src="/caminhoseguroWeb2/public/vendor/jquery/jquery.min.js"></script>
-<script src="/caminhoseguroWeb2/public/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="/caminhoseguroWeb2/public/vendor/jquery-easing/jquery.easing.min.js"></script>
-<script src="/caminhoseguroWeb2/public/js/sb-admin-2.min.js"></script>
-<script>
-    if (localStorage.getItem('altoContraste') === 'true') {
-        document.body.classList.add('alto-contraste');
-    }
-
-    function alternarContraste() {
-        document.body.classList.toggle('alto-contraste');
-        localStorage.setItem('altoContraste', document.body.classList.contains('alto-contraste'));
-    }
-</script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/caminhoseguroWeb2/public/js/validacoes.js"></script>
+    <script src="/caminhoseguroWeb2/public/js/acessibilidade.js"></script>
 </body>
-
 </html>
