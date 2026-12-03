@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 03/12/2026 às 14:31
+-- Tempo de geração: 03/12/2026 às 14:46
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.2.12
 
@@ -55,7 +55,16 @@ INSERT INTO `alternativas` (`id_alternativa`, `texto_alternativa`, `status_alter
 (3, 'O pedestre que já iniciou a travessia sobre a faixa.', 1, 'Correto! O Art. 70 assegura prioridade absoluta ao pedestre na faixa não semaforizada.', 2),
 (4, 'O automóvel que estiver trafegando na via principal.', 0, 'Incorreto: os condutores devem reduzir a velocidade e ceder passagem ao pedestre.', 2),
 (5, 'No bordo da pista, no mesmo sentido dos carros.', 1, 'Correto! Facilita a visibilidade pelos motoristas e segue o fluxo da via.', 3),
-(6, 'Na contramão, próximo ao meio-fio.', 0, 'Incorreto: circular na contramão aumenta o risco de colisão frontal.', 3);
+(6, 'Na contramão, próximo ao meio-fio.', 0, 'Incorreto: circular na contramão aumenta o risco de colisão frontal.', 3),
+(7, 'Buzinar para alertar o pedestre e manter a velocidade da via.', 0, 'Incorreto: o motorista deve reduzir a velocidade e parar o veículo, nunca intimidar o pedestre.', 4),
+(8, 'Reduzir a velocidade e dar preferência de passagem ao pedestre na faixa.', 1, 'Correto! Garantir a prioridade do pedestre na faixa é obrigação legal prevista no Art. 214 do CTB.', 4),
+(9, 'Parar apenas se houver semáforo vermelho no local.', 0, 'Incorreto: mesmo em faixas sem semáforo, a preferência é sempre do pedestre.', 4),
+(10, '0,50 metro (cinquenta centímetros).', 0, 'Incorreto: essa distância é insuficiente e coloca o ciclista em risco de queda.', 5),
+(11, '1,00 metro (um metro).', 0, 'Incorreto: o Código de Trânsito Brasileiro exige uma margem lateral maior.', 5),
+(12, '1,50 metro (um metro e cinquenta centímetros).', 1, 'Correto! Guardar 1,50m de distância lateral é obrigatório pelo Art. 201 do CTB.', 5),
+(13, 'No banco traseiro, utilizando dispositivo de retenção adequado à idade e altura.', 1, 'Correto! O uso de bebê-conforto, cadeirinha ou assento de elevação no banco traseiro protege a criança em frenagens e colisões.', 6),
+(14, 'No banco dianteiro, utilizando apenas o cinto de segurança comum.', 0, 'Incorreto: o cinto comum sem assento adequado pode causar lesões graves no pescoço e abdômen da criança.', 6),
+(15, 'No colo de um adulto no banco traseiro, sem cinto de segurança.', 0, 'ncorreto: transportar crianças no colo é infração gravíssima e extremamente perigosa.', 6);
 
 -- --------------------------------------------------------
 
@@ -130,7 +139,10 @@ CREATE TABLE `perguntas_quiz` (
 INSERT INTO `perguntas_quiz` (`id_pergunta`, `texto_pergunta`, `pontuacao`, `explicacao`, `id_quiz`) VALUES
 (1, 'Quando existe uma faixa de pedestres a menos de 50 metros, o que determina o Art. 69 do CTB?', 5, 'O Art. 69 do CTB estabelece que o pedestre é obrigado a utilizar a faixa ou passagem destinada a ele sempre que estiver a até 50 metros.', 1),
 (2, 'Em uma faixa de pedestres sem semáforo, quem possui preferência de passagem segundo o Art. 70 do CTB?', 5, 'Os pedestres que já estiverem atravessando a via sobre as faixas delimitadas têm prioridade de passagem, devendo os veículos parar.', 1),
-(3, 'Em uma rua sem ciclovia ou ciclofaixa, como o ciclista deve circular segundo o Art. 58 do CTB?', 10, 'A bicicleta deve circular nos bordos da pista de rolamento e no mesmo sentido de circulação dos veículos.', 2);
+(3, 'Em uma rua sem ciclovia ou ciclofaixa, como o ciclista deve circular segundo o Art. 58 do CTB?', 10, 'A bicicleta deve circular nos bordos da pista de rolamento e no mesmo sentido de circulação dos veículos.', 2),
+(4, 'De acordo com o Art. 214 do CTB, qual deve ser a conduta do motorista ao se aproximar de uma faixa de pedestres com pessoas atravessando?', 10, 'O Art. 214 do CTB classifica como infração gravíssima deixar de dar preferência de passagem a pedestres e veículos não motorizados que se encontrem na faixa.', 3),
+(5, 'Segundo o Art. 201 do CTB, qual é a distância lateral mínima que o motorista deve guardar ao passar ou ultrapassar uma bicicleta?', 10, 'O Art. 201 determina a distância lateral mínima de 1,50m ao passar ou ultrapassar bicicletas, evitando deslocamento de ar e colisões laterais.', 3),
+(6, 'Conforme o Art. 64 do CTB, como devem ser transportadas crianças com menos de 10 anos de idade que ainda não atingiram 1,45 m de altura?', 10, 'Crianças abaixo de 10 anos e com menos de 1,45m devem viajar no banco traseiro com dispositivo de retenção adequado à idade e altura.', 3);
 
 -- --------------------------------------------------------
 
@@ -153,7 +165,8 @@ CREATE TABLE `quiz` (
 
 INSERT INTO `quiz` (`id_quiz`, `quant_perguntas`, `nivel_dificuldade`, `pontuacao_total`, `perfil_associado`, `id_usuario`) VALUES
 (1, 2, 1, 10, 'Pedestre', 1),
-(2, 1, 2, 10, 'Ciclista', 1);
+(2, 1, 2, 10, 'Ciclista', 1),
+(3, 3, 2, 30, 'Motorista', 1);
 
 -- --------------------------------------------------------
 
@@ -228,7 +241,7 @@ ALTER TABLE `usuario`
 -- AUTO_INCREMENT de tabela `alternativas`
 --
 ALTER TABLE `alternativas`
-  MODIFY `id_alternativa` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id_alternativa` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT de tabela `conteudo`
@@ -240,13 +253,13 @@ ALTER TABLE `conteudo`
 -- AUTO_INCREMENT de tabela `perguntas_quiz`
 --
 ALTER TABLE `perguntas_quiz`
-  MODIFY `id_pergunta` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_pergunta` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de tabela `quiz`
 --
 ALTER TABLE `quiz`
-  MODIFY `id_quiz` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_quiz` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de tabela `usuario`
